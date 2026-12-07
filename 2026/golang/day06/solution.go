@@ -10,12 +10,9 @@ import (
 	"strings"
 )
 
-var visited map[int]struct{}
-var occupiedCoordinates map[utils.Pair[int, int]]int
 var connections map[int][]int
 var queue []int
 var remaining map[int]struct{}
-var coordinates map[int]utils.Pair[int, int]
 var n int
 
 func createGraph(inputs []string) {
@@ -103,17 +100,16 @@ func calculateDistances(corner int) map[int]int {
 }
 
 func adjacentCorner(corners []int, curr int, distances map[int]int) int {
-	minDist := 100000
 	res := -1
+
 	for _, c := range corners {
-		if c != curr && distances[c] < minDist {
-			minDist = distances[c]
+		if c != curr && (res == -1 || distances[c] < distances[res]) {
 			res = c
 		}
 	}
+
 	return res
 }
-
 func Part2(input []string) any {
 	createGraph(input)
 	corners := make([]int, 0)
@@ -126,7 +122,7 @@ func Part2(input []string) any {
 	d1 := calculateDistances(firstCorner)
 	secondCorner := adjacentCorner(corners, corners[0], d1)
 	d2 := calculateDistances(secondCorner)
-	coordinates = make(map[int]utils.Pair[int, int])
+	coordinates := make(map[int]utils.Pair[int, int])
 
 	L := d1[secondCorner]
 	for p := range connections {
