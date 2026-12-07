@@ -26,3 +26,5 @@ type Pair[A any, B any] struct {
 	First  A
 	Second B
 }
+
+type Point [2]int
