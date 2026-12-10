@@ -2,9 +2,9 @@ package day06
 
 import (
 	"aoc-2026/utils"
-	"fmt"
 	"log"
 	"maps"
+	"math"
 	"slices"
 	"strconv"
 	"strings"
@@ -131,8 +131,36 @@ func Part2(input []string) any {
 		coordinates[p] = utils.Pair[int, int]{First: x, Second: y}
 	}
 
-	fmt.Printf("Cuurent ->\n1 : %d %d\n2 : %d %d\n3 : %d %d\n-----------------\n", coordinates[1].First, coordinates[1].Second, coordinates[2].First, coordinates[2].Second, coordinates[3].First, coordinates[3].Second)
-	fmt.Printf("Wanted ->\n1 : 47 30\n2 : 29 59\n3 : 56 35\n")
+	equations := [][]float64{
+		{
+			float64(coordinates[1].First),
+			float64(coordinates[1].Second),
+			1, 47, 30,
+		},
+		{
+			float64(coordinates[2].First),
+			float64(coordinates[2].Second),
+			1, 29, 59,
+		},
+		{
+			float64(coordinates[3].First),
+			float64(coordinates[3].Second),
+			1, 56, 35,
+		},
+	}
 
-	return "solve above for translation of 2026"
+	solver := utils.NewGaussian(equations, 2)
+	results := solver.Solve()
+	x := float64(coordinates[2026].First)
+	y := float64(coordinates[2026].Second)
+
+	X := results[0][0]*x +
+		results[1][0]*y +
+		results[2][0]
+
+	Y := results[0][1]*x +
+		results[1][1]*y +
+		results[2][1]
+
+	return []float64{math.Round(X), math.Round(Y)}
 }
