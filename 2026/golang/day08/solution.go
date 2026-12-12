@@ -35,7 +35,6 @@ func createLongerString() {
 func Part1(input []string) any {
 	seed, start, lenOfPassword = parseInput(input)
 	// start += 100000000000000
-	fmt.Println(seed, " ", start, " ", lenOfPassword)
 	createLongerString()
 	// fmt.Println(extendedSeed)
 	return extendedSeed[start : start+lenOfPassword]
@@ -71,24 +70,24 @@ func Part2(input []string) any {
 	createSequence()
 	prev := 0
 
-	// stepNumber := solveEquation(start)
-	// prev = getPrevious(start, stepNumber)
+	stepNumber := solveEquation(start)
+	prev = getPrevious(start, stepNumber)
 	// stepNumber = solveEquation(prev)
 	// prev = getPrevious(prev, stepNumber)
 	// fmt.Print(string(seed[prev]))
 
 	// start += 100000000000000
-	for index := start; index < start+lenOfPassword-1; index++ {
-		stepNumber := solveEquation(index)
-		prev = getPrevious(index, stepNumber)
-		// for prev >= len(seed) {
-		// 	stepNumber = solveEquation(prev)
-		// 	prev = getPrevious(prev, stepNumber)
-		// }
-		//fmt.Print(string(seed[prev]))
-		// fmt.Println(index, " ", string(extendedSeed[index]), "  ", slots[stepNumber], " ", stepNumber, string(extendedSeed[prev]))
-		// fmt.Println(index, " ", prev, " ", string(extendedSeed[index]), "  ", string(extendedSeed[prev]))
-	}
+	// for index := start; index < start+lenOfPassword-1; index++ {
+	// 	stepNumber := solveEquation(index)
+	// 	prev = getPrevious(index, stepNumber)
+	// 	// for prev >= len(seed) {
+	// 	// 	stepNumber = solveEquation(prev)
+	// 	// 	prev = getPrevious(prev, stepNumber)
+	// 	// }
+	// 	//fmt.Print(string(seed[prev]))
+	// 	// fmt.Println(index, " ", string(extendedSeed[index]), "  ", slots[stepNumber], " ", stepNumber, string(extendedSeed[prev]))
+	// 	// fmt.Println(index, " ", prev, " ", string(extendedSeed[index]), "  ", string(extendedSeed[prev]))
+	// }
 
 	return prev
 }
