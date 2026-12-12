@@ -12,10 +12,16 @@ var start, lenOfPassword int
 var extendedSeed string
 var slots []int
 
+func parseInput(input []string) (string, int, int) {
+	i, _ := strconv.Atoi(strings.Split(input[1], ": ")[1])
+	j, _ := strconv.Atoi(strings.Split(input[2], ": ")[1])
+	return strings.Split(input[0], ": ")[1], i - 1, j
+}
+
 func createLongerString() {
 	extendedSeedRune := []rune(seed)
 	curr, repeaterLength := 0, 1
-	for len(extendedSeedRune) < lenOfPassword+start {
+	for len(extendedSeedRune) < lenOfPassword+start+1 {
 		end := curr + repeaterLength
 		for i := end - 1; i >= curr; i-- {
 			extendedSeedRune = append(extendedSeedRune, extendedSeedRune[i])
@@ -29,9 +35,10 @@ func createLongerString() {
 func Part1(input []string) any {
 	seed, start, lenOfPassword = parseInput(input)
 	// start += 100000000000000
+	fmt.Println(seed, " ", start, " ", lenOfPassword)
 	createLongerString()
 	// fmt.Println(extendedSeed)
-	return extendedSeed[start-1 : start-1+lenOfPassword]
+	return extendedSeed[start : start+lenOfPassword]
 }
 
 func createSequence() {
@@ -45,6 +52,8 @@ func createSequence() {
 }
 
 func solveEquation(index int) int {
+	// Add 1 to convert the zero-based index into the minimum
+	// string length required to contain that character.
 	nominator := math.Sqrt(float64(1+8*(index+1))) - 1
 	v := math.Round(nominator / 2)
 
@@ -56,17 +65,18 @@ func solveEquation(index int) int {
 	return int(v)
 }
 
-func parseInput(input []string) (string, int, int) {
-	i, _ := strconv.Atoi(strings.Split(input[1], ": ")[1])
-	j, _ := strconv.Atoi(strings.Split(input[2], ": ")[1])
-	return strings.Split(input[0], ": ")[1], i - 1, j
-}
-
 func Part2(input []string) any {
 	seed, start, lenOfPassword = parseInput(input)
 	createLongerString()
 	createSequence()
 	prev := 0
+
+	// stepNumber := solveEquation(start)
+	// prev = getPrevious(start, stepNumber)
+	// stepNumber = solveEquation(prev)
+	// prev = getPrevious(prev, stepNumber)
+	// fmt.Print(string(seed[prev]))
+
 	// start += 100000000000000
 	for index := start; index < start+lenOfPassword-1; index++ {
 		stepNumber := solveEquation(index)
@@ -75,7 +85,7 @@ func Part2(input []string) any {
 		// 	stepNumber = solveEquation(prev)
 		// 	prev = getPrevious(prev, stepNumber)
 		// }
-		// fmt.Print(string(seed[prev]))
+		//fmt.Print(string(seed[prev]))
 		// fmt.Println(index, " ", string(extendedSeed[index]), "  ", slots[stepNumber], " ", stepNumber, string(extendedSeed[prev]))
 		// fmt.Println(index, " ", prev, " ", string(extendedSeed[index]), "  ", string(extendedSeed[prev]))
 	}
@@ -90,7 +100,6 @@ func getPrevious(index, stepNumber int) int {
 	// stepNumber is also number of characters written in that step
 	numOfCharactersWritten := stepNumber
 	prevStep := stepNumber - 1
-
 	prevTotal := len(seed) + (prevStep * (prevStep + 1) / 2)
 
 	// ppTotal := len(seed) + (((prevStep - 1) * (prevStep)) / 2)
