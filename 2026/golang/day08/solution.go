@@ -53,7 +53,7 @@ func createSequence() {
 func solveEquation(index int) int {
 	// Add 1 to convert the zero-based index into the minimum
 	// string length required to contain that character.
-	nominator := math.Sqrt(float64(1+8*(index+1))) - 1
+	nominator := math.Sqrt(float64(1+8*(index+1-len(seed)))) - 1
 	v := math.Round(nominator / 2)
 
 	tryC := ((v * (v + 1)) / 2) + float64(len(seed))
