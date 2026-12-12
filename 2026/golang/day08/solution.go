@@ -56,10 +56,14 @@ func solveEquation(index int) int {
 	nominator := math.Sqrt(float64(1+8*(index+1))) - 1
 	v := math.Round(nominator / 2)
 
-	try := ((v * (v + 1)) / 2) + float64(len(seed))
+	tryC := ((v * (v + 1)) / 2) + float64(len(seed))
+	tryP := ((v * (v - 1)) / 2) + float64(len(seed))
 	//fmt.Println("index-> ", index, "  ", v)
-	if int(try) < index {
+	if int(tryC) < index+1 {
 		return int(v) + 1
+	}
+	if int(tryP) >= index+1 {
+		return int(v) - 1
 	}
 	return int(v)
 }
@@ -69,25 +73,32 @@ func Part2(input []string) any {
 	createLongerString()
 	createSequence()
 	prev := 0
+	//fmt.Println("index", " ", "stepNumber", " ", "reversedIndex", " ", "prevIndex")
 
-	stepNumber := solveEquation(start)
-	prev = getPrevious(start, stepNumber)
+	// stepNumber := solveEquation(start)
+	// prev = getPrevious(start, stepNumber)
+
+	// stepNumber = solveEquation(prev)
+	// prev = getPrevious(prev, stepNumber)
+
+	// stepNumber = solveEquation(prev)
+	// prev = getPrevious(prev, stepNumber)
 	// stepNumber = solveEquation(prev)
 	// prev = getPrevious(prev, stepNumber)
 	// fmt.Print(string(seed[prev]))
 
 	// start += 100000000000000
-	// for index := start; index < start+lenOfPassword-1; index++ {
-	// 	stepNumber := solveEquation(index)
-	// 	prev = getPrevious(index, stepNumber)
-	// 	// for prev >= len(seed) {
-	// 	// 	stepNumber = solveEquation(prev)
-	// 	// 	prev = getPrevious(prev, stepNumber)
-	// 	// }
-	// 	//fmt.Print(string(seed[prev]))
-	// 	// fmt.Println(index, " ", string(extendedSeed[index]), "  ", slots[stepNumber], " ", stepNumber, string(extendedSeed[prev]))
-	// 	// fmt.Println(index, " ", prev, " ", string(extendedSeed[index]), "  ", string(extendedSeed[prev]))
-	// }
+	for index := start; index < start+lenOfPassword-1; index++ {
+		stepNumber := solveEquation(index)
+		prev = getPrevious(index, stepNumber)
+		// for prev >= len(seed) {
+		// 	stepNumber = solveEquation(prev)
+		// 	prev = getPrevious(prev, stepNumber)
+		// }
+		// fmt.Print(string(seed[prev]))
+		// 	// fmt.Println(index, " ", string(extendedSeed[index]), "  ", slots[stepNumber], " ", stepNumber, string(extendedSeed[prev]))
+		// 	// fmt.Println(index, " ", prev, " ", string(extendedSeed[index]), "  ", string(extendedSeed[prev]))
+	}
 
 	return prev
 }
@@ -107,6 +118,7 @@ func getPrevious(index, stepNumber int) int {
 	indexInStep := index - prevTotal
 	reversedIndex := numOfCharactersWritten - indexInStep - 1
 
-	fmt.Println(index, " ", prevStep, " ", reversedIndex, " ", string(extendedSeed[index]), "  ", string(extendedSeed[prevStep+reversedIndex]))
+	//fmt.Println(index, " ", stepNumber, " ", reversedIndex, " ", prevStep+reversedIndex, " ", string(extendedSeed[index]), "  ", string(extendedSeed[prevStep+reversedIndex]))
+	fmt.Println(index, " ", prevStep+reversedIndex, "", string(extendedSeed[index]), "  ", string(extendedSeed[prevStep+reversedIndex]))
 	return prevStep + reversedIndex
 }
